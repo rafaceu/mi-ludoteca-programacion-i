@@ -1,12 +1,18 @@
 package dominio;
 
-public class Videojuego {
+import java.io.Serializable;
+
+public class Videojuego implements Serializable {
+    
     private String titulo;
     private String plataforma;
     private int puntuacion;
     private int horasJugadas;
 
-public Videojuego(String titulo, String plataforma, int puntuacion, int horasJugadas) {
+    public Videojuego() {
+    }
+
+    public Videojuego(String titulo, String plataforma, int puntuacion, int horasJugadas) {
         this.titulo = titulo;
         this.plataforma = plataforma;
         this.puntuacion = puntuacion;
@@ -20,37 +26,37 @@ public Videojuego(String titulo, String plataforma, int puntuacion, int horasJug
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
-public String getPlataforma() {
+
+    public String getPlataforma() {
         return plataforma;
     }
 
-public void setPlataforma(String plataforma) {
+    public void setPlataforma(String plataforma) {
         this.plataforma = plataforma;
-}
-public int getPuntuacion() {
-    return puntuacion;
-    } 
-public void setPuntuacion(int puntuacion) {
-        
-        if (puntuacion >= 0 && puntuacion <= 100) {
-            this.puntuacion = puntuacion;
-        } else {
-            this.puntuacion = 0; 
-        }
     }
-public int getHorasJugadas() {
+
+    public int getPuntuacion() {
+        return puntuacion;
+    }
+
+    public void setPuntuacion(int puntuacion) {
+        this.puntuacion = puntuacion;
+    }
+
+    public int getHorasJugadas() {
         return horasJugadas;
     }
 
     public void setHorasJugadas(int horasJugadas) {
-        if (horasJugadas >= 0) {
-            this.horasJugadas = horasJugadas;
-        } else {
-            this.horasJugadas = 0;
-        }
+        this.horasJugadas = horasJugadas;
     }
+
+    public String mostrarFicha() {
+        return "Título: " + titulo + " // Plataforma: " + plataforma + " // Puntuación: " + puntuacion + " // Horas: " + horasJugadas;
+    }
+
+    @Override
     public String toString() {
-        return  titulo + " // Plataforma: " + plataforma + " // Puntuación: " + puntuacion + " // Horas: " + horasJugadas;
+        return mostrarFicha();
     }
 }
-

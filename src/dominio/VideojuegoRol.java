@@ -1,10 +1,10 @@
 package dominio;
 
 public class VideojuegoRol extends Videojuego {
+    
     private int numeroMisiones;
 
     public VideojuegoRol(String titulo, String plataforma, int puntuacion, int horasJugadas, int numeroMisiones) {
-        
         setTitulo(titulo);
         setPlataforma(plataforma);
         setPuntuacion(puntuacion);
@@ -19,8 +19,9 @@ public class VideojuegoRol extends Videojuego {
     public void setNumeroMisiones(int numeroMisiones) {
         this.numeroMisiones = numeroMisiones;
     }
-   @Override 
-    public String toString() {
-        return toString() + " | Misiones: " + numeroMisiones;
+
+    @Override
+    public String mostrarFicha() {
+        return super.mostrarFicha() + " | Misiones: " + numeroMisiones;
     }
 }

@@ -21,4 +21,3 @@ public class VideojuegoOnline extends Videojuego {
     public String toString() {
         return toString() + " | Jugadores Online: " + numeroJugadoresOnline;
     }
-}

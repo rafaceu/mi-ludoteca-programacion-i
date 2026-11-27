@@ -1,17 +1,24 @@
 package dominio;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Ludoteca {
+public class Ludoteca implements Serializable {
+    
     private ArrayList<Videojuego> videojuegos;
 
-   public Ludoteca() {
-       this.videojuegos = new ArrayList<>();
+    public Ludoteca() {
+        this.videojuegos = new ArrayList<>();
     }
 
-    public void agregar(Videojuego juego) {
-        videojuegos.add(juego);
+    public void añadir(Videojuego videojuego) {
+        videojuegos.add(videojuego);
     }
+
     public void listar() {
         if (videojuegos.isEmpty()) {
             System.out.println("La ludoteca está vacía.");
@@ -22,25 +29,16 @@ public class Ludoteca {
         }
     }
 
-    public String toString() {
-        String resultado = "";
+    public Videojuego buscarPorTitulo(String titulo) {
         for (Videojuego v : videojuegos) {
-            resultado = resultado + v.toString() + "\n";
-        }
-        return resultado;
-    }
-
-    public Videojuego buscarPorTitulo(String tituloBuscado) {
-        for (Videojuego v : videojuegos) {
-            if (v.getTitulo().equalsIgnoreCase(tituloBuscado)) {
+            if (v.getTitulo().equalsIgnoreCase(titulo)) {
                 return v;
             }
         }
         return null;
     }
-}
 
-public double calcularPuntuacionMedia() {
+    public double calcularPuntuacionMedia() {
         if (videojuegos.isEmpty()) {
             return 0.0;
         }
@@ -51,6 +49,7 @@ public double calcularPuntuacionMedia() {
         }
         return (double) suma / videojuegos.size();
     }
+
     public Videojuego obtenerMejorValorado() {
         if (videojuegos.isEmpty()) {
             return null;
@@ -65,3 +64,8 @@ public double calcularPuntuacionMedia() {
         return mejor;
     }
 
+    public void guardarFichero(String nombreFichero) {
+        
+
+    public void cargarFichero(String nombreFichero) {
+        
